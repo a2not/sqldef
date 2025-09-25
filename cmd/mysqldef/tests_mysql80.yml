@@ -164,3 +164,15 @@ MysqlViewUsingWindowFuncPartitionByAndOrderByAndCoalesce:
     CREATE OR REPLACE VIEW `foo2` AS select coalesce(lead(p.start_at, 1) over(partition by p.start_at order by p.start_at asc), '9999-12-31 00:00:00') as end_at from mysqldef_test.prices as p;
   flavor: mysql # Different versioning of MariaDB
   min_version: '8.0'
+
+MyrqlMultiValuedIndex:
+  # https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-multi-valued
+  desired: |
+    CREATE TABLE customers (
+      id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      modified DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      custinfo JSON,
+      INDEX zips( (CAST(custinfo->'$.zipcode' AS UNSIGNED ARRAY)) )
+    );
+  flavor: mysql
+  min_version: '8.0.17'
