@@ -18,6 +18,7 @@ import (
 func ParseDDLs(mode GeneratorMode, sqlParser database.Parser, sql string, defaultSchema string) ([]DDL, error) {
 	ddls, err := sqlParser.Parse(sql)
 	if err != nil {
+		// log.Println("Error parsing desired SQL:", err)
 		return nil, err
 	}
 
@@ -239,7 +240,7 @@ func parseDDL(mode GeneratorMode, ddl string, stmt parser.Statement, defaultSche
 }
 
 func parseTable(mode GeneratorMode, stmt *parser.DDL, defaultSchema string, rawDDL string) (Table, error) {
-	var columns = map[string]*Column{}
+	columns := map[string]*Column{}
 	var indexes []Index
 	var checks []CheckDefinition
 	var foreignKeys []ForeignKey

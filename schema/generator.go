@@ -72,6 +72,7 @@ func GenerateIdempotentDDLs(mode GeneratorMode, sqlParser database.Parser, desir
 	// TODO: invalidate duplicated tables, columns
 	desiredDDLs, err := ParseDDLs(mode, sqlParser, desiredSQL, defaultSchema)
 	if err != nil {
+		// log.Println("Error parsing desired SQL:", err)
 		return nil, err
 	}
 	desiredDDLs = FilterTables(desiredDDLs, config)
@@ -504,7 +505,7 @@ func (g *Generator) generateDDLsForAbsentColumn(currentTable *Table, columnName 
 // In the caller, `mergeTable` manages `g.currentTables`.
 func (g *Generator) generateDDLsForCreateTable(currentTable Table, desired CreateTable) ([]string, error) {
 	ddls := []string{}
-	var desiredColumns = make([]*Column, len(desired.table.columns))
+	desiredColumns := make([]*Column, len(desired.table.columns))
 	for _, col := range desired.table.columns {
 		desiredColumns[col.position] = col
 	}

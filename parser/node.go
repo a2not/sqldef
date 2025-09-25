@@ -717,7 +717,6 @@ func (ct *ColumnType) Format(buf *nodeBuffer) {
 
 	if ct.Length != nil && ct.Scale != nil {
 		buf.Printf("(%v,%v)", ct.Length, ct.Scale)
-
 	} else if ct.Length != nil {
 		buf.Printf("(%v)", ct.Length)
 	}
@@ -885,7 +884,8 @@ type IndexSpec struct {
 	Type              ColIdent
 	Unique            bool
 	Primary           bool
-	Vector            bool // for MariaDB vector indexes
+	Vector            bool         // for MariaDB vector indexes
+	MultiValued       *MultiValued // for MySQL multi-valued indexes
 	Constraint        bool
 	Clustered         bool // for MSSQL
 	ColumnStore       bool // for MSSQL
@@ -2613,3 +2613,9 @@ type ArrayElement interface {
 
 func (*SQLVal) iArrayElement()   {}
 func (*CastExpr) iArrayElement() {}
+
+// MultiValued represents MySQL multi-valued index expression.
+type MultiValued struct {
+	Type *ConvertType
+	Expr Expr
+}

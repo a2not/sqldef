@@ -142,6 +142,7 @@ func RunTest(t *testing.T, db database.Database, test TestCase, mode schema.Gene
 	}
 
 	if err != nil {
+		// log.Printf("Error when generating idempotent DDLs for current schema: %v", err)
 		t.Fatal(err)
 	}
 	expected := *test.Output

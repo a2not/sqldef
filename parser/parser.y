@@ -511,6 +511,22 @@ create_statement:
       IndexCols: $10,
     }
   }
+/* For MySQL 8.0.17+ (multi-valued index) */
+/* convert_type or column_type? */
+| CREATE unique_clustered_opt INDEX sql_id ON table_name '(' '(' CAST '(' expression AS convert_type ARRAY ')' ')' ')' index_option_opt
+  {
+    $$ = &DDL{
+      Action: CreateIndex,
+      Table: $6,
+      NewName: $6,
+      IndexSpec: &IndexSpec{
+        Name: $4,
+        Type: NewColIdent(""),
+        MultiValued: &MultiValued{Type:$13, Expr:$11},
+        Options: $18,
+      },
+    }
+  }
 /* For PostgreSQL */
 | CREATE unique_clustered_opt INDEX sql_id ON table_name USING sql_id '(' index_column_list_or_expression ')' where_expression_opt index_option_opt
   {

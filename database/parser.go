@@ -1,6 +1,7 @@
 package database
 
 import (
+	"log"
 	"regexp"
 	"strings"
 	"unicode"
@@ -31,6 +32,7 @@ func NewParser(mode parser.ParserMode) GenericParser {
 func (p GenericParser) Parse(sql string) ([]DDLStatement, error) {
 	ddls, err := p.splitDDLs(sql)
 	if err != nil {
+		log.Println("Error parsing desired SQL:", err)
 		return nil, err
 	}
 
